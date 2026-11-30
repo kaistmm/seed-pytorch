@@ -132,7 +132,7 @@ python main.py \
 
 ```bash
 python main.py \
-  --config configs/ECAPA_TDNN_SEED.yaml \
+  --config configs/ECAPA_SEED_rdmmlp3.yaml \
   --save_path exps/ecapa_tdnn_SEED \
   --wandb     # Enable wandb logging (optional)
 ```
@@ -171,7 +171,7 @@ python main.py \
   --config configs/ResNetSE34V2_SEED_rdmmlp3.yaml \
   --pretrained_backbone_model pretrained/official_resnetse34V2.model \
   --pretrained_diffusion_model pretrained/resnet34V2_SEED_evalseed_2690.model \
-  --seed 2690
+  --seed 2690 \
   --train_diffusion True
 ```
 
@@ -182,7 +182,7 @@ python main.py \
   --config configs/ECAPA_SEED_rdmmlp3.yaml \
   --pretrained_backbone_model pretrained/official_ecapatdnn.model \
   --pretrained_diffusion_model pretrained/ecapa_SEED_evalseed_898.model \
-  --seed 898
+  --seed 898 \
   --train_diffusion True
 ```
 
@@ -276,7 +276,7 @@ optimizer: adamW
 For SEED, we provide the following pretrained models:
 * **ResNetSE34V2** (backbone): `official_resnetse34V2.model`
 * **-->**          (SEED-Diffusion): `resnet34V2_SEED_evalseed_2690.model`
-* **ECAPA-TDNN**   (backbone): `official_ecapa_tdnn.model`
+* **ECAPA-TDNN**   (backbone): `official_ecapatdnn.model`
 * **-->**          (SEED-Diffusion): `ecapa_SEED_evalseed_898.model`
 
 ---
