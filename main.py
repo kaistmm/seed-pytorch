@@ -242,10 +242,11 @@ def main_worker(gpu, ngpus_per_node, args):
         trainer.load_parameters("diffusion_network", args.pretrained_diffusion_model)
     """ We didn't implement the continue training code. (TODO)"""
 
-    if args.extract_embedding_from_audio_filelist != "" or args.extract_embedding_from_audio_path != "":
+    if args.extract_embedding_from_audio_filelist is not None or args.extract_embedding_from_audio_path is not None:
         trainer.extract_embedding(audio_file_list=args.extract_embedding_from_audio_filelist, 
                                   audio_file_path=args.extract_embedding_from_audio_path, 
-                                  save_path=args.save_path)
+                                  save_path=args.save_path,
+                                  args=args)
         return
 
     ## Initialise data loader
