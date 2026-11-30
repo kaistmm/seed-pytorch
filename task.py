@@ -457,6 +457,14 @@ class ModelTrainer(object):
         else:
             raise ValueError(f"Invalid target model: {target_model}")
 
+        # Some checkpoints were saved from a wrapper (e.g. `module.` from DDP, or
+        # `pipeline.model.` from the diffusion pipeline). If no key matches as-is
+        # and every key shares such a prefix, strip it so the weights are loaded.
+        model_keys = set(model.state_dict().keys())
+        for prefix in ("module.", "pipeline.model."):
+            if not model_keys & set(state_dict) and all(k.startswith(prefix) for k in state_dict):
+                state_dict = {k[len(prefix):]: v for k, v in state_dict.items()}
+
         incompatible_keys = model.load_state_dict(state_dict, strict=False)
         print(f"{model.__class__.__name__} Model loaded from {path}")
         

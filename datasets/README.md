@@ -65,7 +65,7 @@ Generate the data list file required for SEED model training using the downloade
 
 ```bash
 # 2.1. Create data list for SEED training
-python ./make_seed_trainset.py \
+python ./make_seed_train_dataset.py \
     --target_dirs ./Libri-Light/small/ \
                   ./LibriTTS-R/train_clean_100/ \
                   ./LibriTTS-R/train_clean_360/ \

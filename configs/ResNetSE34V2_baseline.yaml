@@ -1,4 +1,4 @@
-model: ResNetSE34V2
+backbone: ResNetSE34V2
 log_input: True
 encoder_type: ASP
 trainfunc: softmaxproto
@@ -9,7 +9,7 @@ nPerSpeaker: 1
 nOut: 512
 n_mels: 64
 
-ptimizer : adamW
+optimizer : adamW
 
 pretrained_backbone_model: ./pretrained/official_resnetse34V2.model
 
